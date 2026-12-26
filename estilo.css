@@ -16,7 +16,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,p
 /* topo */
 .topo{position:sticky;top:0;z-index:2;background:var(--noite);color:#fff;border-bottom:1px solid #ffffff24}
 .topo .dentro{width:calc(100% - clamp(32px,4vw,64px));display:flex;align-items:center;gap:12px;min-height:64px}
+.avatar{display:flex;align-items:center;gap:12px}
 .avatar img{display:block;width:44px;height:44px;border-radius:50%;border:2px solid var(--claro);object-fit:cover}
+.avatar .logo{width:auto;height:42px;border:0;border-radius:0}
 nav{display:flex;gap:6px}
 nav a{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1px solid #ffffff1f;border-radius:17px;background:#ffffff0a;font-size:14px;text-decoration:none;color:#dbe4f2;white-space:nowrap;transition:background-color .2s,border-color .2s}
 /* tons alternados: claro, escuro, claro... */
@@ -34,6 +36,7 @@ nav a:hover,#menu a:nth-child(n):hover{border-color:#ffffff66;background:#9cc9ff
 .abertura .dentro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px clamp(28px,5vw,64px);align-items:center}
 .ola{color:var(--claro);font-weight:500}
 h1{font-size:clamp(42px,6.4vw,68px);font-weight:500;line-height:1.05;letter-spacing:-.03em}
+.nome img{display:block;width:min(400px,100%);height:auto;margin:14px 0 4px}
 .papel{margin-top:18px;font-size:clamp(20px,2.4vw,27px);font-weight:500;line-height:1.3}
 .cargo{color:var(--claro);font-size:17px;font-weight:500}
 .frase{margin-top:22px;font-size:18px;font-weight:500}
@@ -149,6 +152,7 @@ section:not(.abertura){padding:clamp(52px,7vw,84px) 0}
 .rodape small{font-size:14px;font-weight:400;color:#c4cfe0}
 .fim{margin-top:18px;text-align:center;font-size:14px;color:#c4cfe0}
 .tres+.fim{margin-top:36px}
+.assina img{display:block;margin:28px auto 12px}
 .fim a{display:inline-flex;align-items:center;min-height:44px}
 /* estudo de caso */
 .caso{padding:clamp(36px,5vw,64px) 0}
@@ -180,7 +184,7 @@ th:first-child,td:first-child{text-align:left}
 .solto ul{margin-top:12px;padding-left:20px;list-style:disc}
 .solto li+li{margin-top:10px}
 pre{margin:12px 0 0;padding:18px;overflow-x:auto;border-radius:12px;background:var(--noite);color:#eaf1fb;font:14px/1.6 ui-monospace,Consolas,monospace}
-@media(max-width:1080px){
+@media(max-width:1180px){
 #abrir{display:grid}
 #abrir{margin-left:auto}
 #menu{display:none;position:absolute;inset:100% 0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 16px 16px;background:var(--noite);border-bottom:1px solid #ffffff24}
