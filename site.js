@@ -1,7 +1,7 @@
 {
   const $ = id => document.getElementById(id);
   const icone = n => `<i class="ic" style="--i:url(imagens/icones/${n}.svg)"></i>`;
-  const ESTADOS = { pronto: 'Concluído', andamento: 'Análise concluída, painel em revisão' };
+  const ESTADOS = { pronto: 'Concluído', andamento: 'Análise concluída' };
   const ICONES = { 'SQL': 'sql', 'Python': 'python', 'Python (Pandas)': 'pandas', 'Python (regressão)': 'python',
     'Excel': 'microsoftexcel', 'Power BI': 'powerbi', 'Power BI (DAX)': 'powerbi', 'Power Query': 'powerquery' };
 

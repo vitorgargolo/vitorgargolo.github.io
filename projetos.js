@@ -1,5 +1,5 @@
 // Edite só este arquivo para atualizar o site.
-// estado: 'pronto' (painel conferido e repositório no ar) ou 'andamento' (painel em revisão).
+// estado: 'pronto' (selo "Concluído", com capturas do painel) ou 'andamento' (selo "Análise concluída", com prévias).
 // cores: identidade da empresa no cartão do projeto; para voltar ao visual neutro, apague marca e cores.
 // links: preencha o endereço quando existir; os vazios não aparecem no site.
 
