@@ -1,5 +1,5 @@
 /* palco: topo e abertura. noite: rodapé e blocos de código. */
-:root{color-scheme:light;--fundo:#fff;--cartao:#fff;--titulo:#0a2a20;--selo:#d9f1e6;--degrade:#ebf6f0;--noite:#0a2a20;--claro:#5fd0a0;--no-claro:#0a2a20;--palco:#0a2a20;--brilho:#14503c;--sobre:#f4f8f5;--apoio:#bfd3c9;--menta:#a5dfc6;--tom-claro:#5fd0a02e;--tom-escuro:#020c088c;--tom-foco:#1d7f58;--sombra:#0006;--tinta:#17302a;--cinza:#50665d;--linha:#dde8e2;--folha:#f4f8f5;--barra:#bcd1c7;--sinal:#17794f}
+:root{color-scheme:light;--fundo:#fff;--cartao:#fff;--titulo:#0a2a20;--selo:#d9f1e6;--degrade:#ebf6f0;--noite:#0a2a20;--claro:#5fd0a0;--no-claro:#0a2a20;--botao:#d9a426;--palco:#0a2a20;--brilho:#14503c;--sobre:#f4f8f5;--apoio:#bfd3c9;--menta:#a5dfc6;--tom-claro:#d9a42633;--tom-escuro:#020c088c;--tom-foco:#d9a426;--sombra:#0006;--tinta:#17302a;--cinza:#50665d;--linha:#dde8e2;--folha:#f4f8f5;--barra:#bcd1c7;--sinal:#17794f}
 :root[data-tema=escuro]{color-scheme:dark;--fundo:#06140f;--cartao:#0f2a21;--titulo:#d8f3e7;--selo:#1a4c39;--degrade:#123629;--noite:#0a2219;--palco:#0a2219;--brilho:#124332;--tinta:#e6f1ec;--cinza:#a3bab0;--linha:#1e4335;--folha:#091c15;--barra:#3b6353;--sinal:#5fd0a0}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -25,7 +25,7 @@ nav a{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;bord
 /* tons alternados: claro, escuro, claro... */
 #menu a:nth-child(odd){background:var(--tom-claro)}
 #menu a:nth-child(even){background:var(--tom-escuro)}
-nav a:hover,#menu a:nth-child(n):hover{border-color:var(--tom-foco);background:var(--tom-foco);color:#fff}
+nav a:hover,#menu a:nth-child(n):hover{border-color:var(--tom-foco);background:var(--tom-foco);color:var(--no-claro)}
 #abrir,#tema{display:grid;flex:none;width:44px;height:44px;padding:0;border:1px solid color-mix(in srgb,var(--sobre) 25%,transparent);border-radius:10px;background:none;color:inherit;place-items:center;cursor:pointer}
 #abrir{display:none}
 #tema{border-radius:50%}
@@ -42,10 +42,10 @@ h1{font-size:clamp(42px,6.4vw,68px);font-weight:500;line-height:1.05;letter-spac
 .frase{margin-top:22px;font-size:18px;font-weight:500}
 .bio{margin-top:14px;color:var(--apoio);max-width:58ch}
 .botoes,.redes{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
-.botao{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid var(--claro);border-radius:23px;background:var(--claro);color:var(--no-claro);font-weight:600;text-decoration:none}
+.botao{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid var(--botao);border-radius:23px;background:var(--botao);color:var(--no-claro);font-weight:600;text-decoration:none}
 .botao{transition:background-color .2s,color .2s}
 .botao.claro{background:#fff;color:#0a2a20}
-.botao.claro:hover,.botao.claro:focus-visible{background:var(--claro);color:var(--no-claro)}
+.botao.claro:hover,.botao.claro:focus-visible{background:var(--botao);color:var(--no-claro)}
 .botao:not(.claro):hover,.botao:not(.claro):focus-visible{background:#fff;color:#0a2a20}
 .redes{margin-top:22px}
 .redes a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--sobre) 12%,transparent)}
@@ -55,7 +55,7 @@ h1{font-size:clamp(42px,6.4vw,68px);font-weight:500;line-height:1.05;letter-spac
 /* três linhas percorrem a borda bem devagar; o site.js acelera com o mouse em cima */
 .explorar{grid-column:1/-1;justify-self:center;position:relative;display:grid;place-items:center;width:124px;height:44px;margin:8px;border-radius:14px;font-size:14px;font-weight:500;color:var(--sobre);text-decoration:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sobre) 18%,transparent);transition:background-color .2s}
 .explorar:hover,.explorar:focus-visible{background:color-mix(in srgb,var(--sobre) 8%,transparent)}
-.explorar svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--claro);stroke-width:2;stroke-linecap:round}
+.explorar svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--botao);stroke-width:2;stroke-linecap:round}
 .explorar rect{stroke-dasharray:16 17;animation:linhas 40s linear infinite}
 @keyframes linhas{to{stroke-dashoffset:-99}}
 /* seções */
