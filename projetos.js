@@ -4,7 +4,7 @@
 // links: preencha o endereço quando existir; os vazios não aparecem no site.
 
 const CONTATO = {
-  github: 'https://github.com/VitorArgolo-BI',
+  github: 'https://github.com/vitorgargolo',
   linkedin: 'https://www.linkedin.com/in/vitorgargolo',
   email: 'vitorgargolo@gmail.com'
 };
@@ -18,7 +18,7 @@ const PROJETOS = [
     recomendacao: 'Encerrar ou restringir a campanha dos Básicos, repassar o aumento de custo e exigir aprovação para desconto acima de 5%.',
     imagem: 'imagens/1-varejo-painel.png', alt: 'Painel de vendas de 2025: lucro bruto de R$ 2,82 milhões, queda de 9,4%. Os Básicos perderam R$ 409 mil e as outras seis categorias ganharam pouco.',
     ferramentas: 'Power Query, SQL, Excel, Power BI', estado: 'pronto',
-    links: { 'Ver análise completa': 'caso.html', 'Repositório': 'https://github.com/VitorArgolo-BI/casa-cerrado-vendas', 'Painel': '' } },
+    links: { 'Ver análise completa': 'caso.html', 'Repositório': 'https://github.com/vitorgargolo/casa-cerrado-vendas', 'Painel': '' } },
   { titulo: 'Turnover e absenteísmo', setor: 'Recursos humanos', empresa: 'Meia Ponte Serviços Terceirizados',
     marca: 'imagens/marcas/2-meia-ponte.svg', cores: { escura: '#3b1538', principal: '#7b3a78', fundo: '#f3eff4', filete: '#e2553d' },
     problema: 'A rotatividade alta encarece os contratos. Em quais postos, cargos e gestores ela se concentra?',
@@ -27,7 +27,7 @@ const PROJETOS = [
     recomendacao: 'Ouvir a equipe que ficou 69% acima do esperado e acompanhar os primeiros 90 dias dos contratados.',
     imagem: 'imagens/2-rh-painel.png', alt: 'Prévia do painel de RH de 2025: turnover de 44,6%, 211 desligamentos e R$ 535 mil em reposição. Os contratos novos rodaram a 86,4%.',
     ferramentas: 'Python (Pandas), SQL, Power BI', estado: 'andamento',
-    links: { 'Ver análise completa': 'caso-meia-ponte.html', 'Repositório': 'https://github.com/VitorArgolo-BI/rotatividade-rh', 'Painel': '' } },
+    links: { 'Ver análise completa': 'caso-meia-ponte.html', 'Repositório': 'https://github.com/vitorgargolo/rotatividade-rh', 'Painel': '' } },
   { titulo: 'Notas fiscais retidas e tempo de liberação', setor: 'Gestão hospitalar', empresa: 'Hospital Santa Aurora',
     marca: 'imagens/marcas/3-santa-aurora.svg', cores: { escura: '#0a3442', principal: '#00668c', fundo: '#edf3f5', filete: 'linear-gradient(90deg, #2f8fa3, #e8638a, #f3b48c)' },
     problema: 'Notas paradas atrasam pagamentos e geram multas. Em que etapa o fluxo trava?',
@@ -36,7 +36,7 @@ const PROJETOS = [
     recomendacao: 'Limitar o ateste a 7 dias corridos, com substituto definido, e exigir pedido de compra antes da entrega.',
     imagem: 'imagens/3-hospital-painel.png', alt: 'Prévia do painel de notas de 2025: 30,9% das notas retidas e R$ 130.929 em multa e juros. O ateste leva 6,5 dias em média, 46,5% do tempo de liberação.',
     ferramentas: 'SQL, Power Query, Excel, Power BI', estado: 'andamento',
-    links: { 'Ver análise completa': 'caso-santa-aurora.html', 'Repositório': 'https://github.com/VitorArgolo-BI/santa-aurora-notas', 'Painel': '' } },
+    links: { 'Ver análise completa': 'caso-santa-aurora.html', 'Repositório': 'https://github.com/vitorgargolo/santa-aurora-notas', 'Painel': '' } },
   { titulo: 'Conformidade de fornecedores e contratos', setor: 'Suprimentos', empresa: 'Construtora Horizonte Planalto',
     marca: 'imagens/marcas/4-horizonte-planalto.svg', cores: { escura: '#24292e', principal: '#a04f22', fundo: '#eeeff0', filete: '#b5602f' },
     problema: 'Há certidões vencidas e aditivos sem controle. Quais contratos trazem mais risco?',
@@ -45,7 +45,7 @@ const PROJETOS = [
     recomendacao: 'Bloquear pagamento sem conferência, começando pelo DF, e somar os aditivos anteriores antes de aprovar um novo.',
     imagem: 'imagens/4-contratos-painel.png', alt: 'Prévia do painel de contratos: 43 dos 135 contratos ativos têm pendência, somando R$ 26,6 milhões. Cada obra aparece como um prédio em que cada janela é um contrato.',
     ferramentas: 'SQL, Python, Excel, Power BI', estado: 'andamento',
-    links: { 'Ver análise completa': 'caso-horizonte-planalto.html', 'Repositório': 'https://github.com/VitorArgolo-BI/horizonte-contratos', 'Painel': '' } },
+    links: { 'Ver análise completa': 'caso-horizonte-planalto.html', 'Repositório': 'https://github.com/vitorgargolo/horizonte-contratos', 'Painel': '' } },
   { titulo: 'Inadimplência e fluxo de caixa', setor: 'Financeiro', empresa: 'Distribuidora Araguaia Alimentos',
     marca: 'imagens/marcas/5-araguaia.svg', cores: { escura: '#10213f', principal: '#2a66ae', fundo: '#edf1f7', filete: '#d8a73c' },
     problema: 'A empresa vende bem, mas falta caixa. Para onde foi o dinheiro?',
@@ -54,7 +54,7 @@ const PROJETOS = [
     recomendacao: 'Cobrar os cinco maiores devedores, renegociar prazos e bloquear venda a prazo para quem deve há mais de 30 dias.',
     imagem: 'imagens/5-financeiro-painel.png', alt: 'Prévia do painel de caixa de 2025: vendas de R$ 30,4 milhões, alta de 14,3%, e caixa de R$ 14 mil, contra R$ 1,14 milhão em 2024. A inadimplência passou de 2,3% para 10,7%.',
     ferramentas: 'SQL, Python, Power BI (DAX)', estado: 'andamento',
-    links: { 'Ver análise completa': 'caso-araguaia.html', 'Repositório': 'https://github.com/VitorArgolo-BI/araguaia-caixa', 'Painel': '' } },
+    links: { 'Ver análise completa': 'caso-araguaia.html', 'Repositório': 'https://github.com/vitorgargolo/araguaia-caixa', 'Painel': '' } },
   { titulo: 'SLA, atrasos e custo de frete', setor: 'Logística do agro', empresa: 'AgroRota Transportes',
     marca: 'imagens/marcas/6-agrorota.svg', cores: { escura: '#2c1a13', principal: '#8a4724', fundo: '#f3eeea', filete: 'repeating-linear-gradient(90deg, #f0c08a 0 22px, #2c1a13 22px 40px)' },
     problema: 'Atrasos na safra custam caro. Quais rotas e períodos estouram o prazo e o custo?',
@@ -63,5 +63,5 @@ const PROJETOS = [
     recomendacao: 'Negociar janelas de descarga nos portos antes da safra e carregar pela manhã as rotas de até 250 km.',
     imagem: 'imagens/6-logistica-painel.png', alt: 'Prévia do painel de fretes de 2025: os atrasos custaram R$ 868 mil, alta de 35,3%, e 80,5% das entregas chegaram no prazo. Nos portos, na safra, foram 52,2%.',
     ferramentas: 'SQL, Python (regressão), Power BI', estado: 'andamento',
-    links: { 'Ver análise completa': 'caso-agrorota.html', 'Repositório': 'https://github.com/VitorArgolo-BI/agrorota-fretes', 'Painel': '' } }
+    links: { 'Ver análise completa': 'caso-agrorota.html', 'Repositório': 'https://github.com/vitorgargolo/agrorota-fretes', 'Painel': '' } }
 ];

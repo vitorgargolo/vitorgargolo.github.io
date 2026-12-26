@@ -1,6 +1,6 @@
 # Portfólio de Vitor Argôlo
 
-Site de portfólio em análise de dados e BI, publicado com GitHub Pages em https://vitorargolo-bi.github.io.
+Site de portfólio em análise de dados e BI, publicado com GitHub Pages em https://vitorgargolo.github.io.
 
 ## Como atualizar
 
