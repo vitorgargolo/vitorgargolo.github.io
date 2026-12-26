@@ -20,6 +20,7 @@ Quase tudo muda no arquivo `projetos.js`:
 | `caso-*.html` | Estudos de caso dos outros cinco projetos, com a mesma estrutura. Os números do gráfico ficam em `GRAFICO`, no fim de cada página |
 | `projetos.js` | Projetos e contatos |
 | `imagens/` | Foto, painéis, marcas das empresas fictícias e ícones ([Simple Icons](https://simpleicons.org), CC0, e desenhos próprios) |
+| `imagens/logo/` | Logo, ícone da aba e imagem de compartilhamento |
 | `site.js` | Montagem das listas, gráfico, menu e modo escuro |
 | `estilo.css` | Aparência |
 
