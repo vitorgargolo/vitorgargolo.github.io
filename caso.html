@@ -22,9 +22,9 @@
   <button id="tema" aria-label="Ativar modo escuro" title="Ativar modo escuro"><i class="ic" style="--i:url(imagens/icones/lua.svg)"></i></button>
   <nav class="curta"><a href="index.html#projetos">Voltar aos projetos</a></nav>
 </div></header>
-<main class="caso"><div class="dentro">
+<main class="caso" style="--escura:#0f2e28;--principal:#007a5e"><div class="dentro">
+  <div class="faixa" style="--filete:#e5a823"><div class="empresa"><img src="imagens/marcas/1-casa-cerrado.svg" alt="" width="48" height="36"><p>Casa Cerrado<small>Varejo</small></p></div></div>
   <h1>Por que o lucro caiu se a venda cresceu</h1>
-  
   <p class="intro">A Casa Cerrado tem três lojas de material de construção na região de Goiânia. A análise cobre 97.457 itens vendidos em dois anos.</p>
   <figure class="grafico">
     <figcaption>
@@ -46,6 +46,11 @@
     <div><dt>9,1%</dt><dd><strong>Trindade desconta muito mais.</strong> A loja concedeu 9,1% em 2025, contra 3,6% nas outras duas, e fechou com margem de 16,3%.</dd></div>
     <div><dt>60</dt><dd><strong>Poucos produtos sustentam a receita.</strong> Dos 290 produtos vendidos em 2025, 60 respondem por 80% da receita (classe A da curva ABC).</dd></div>
   </dl>
+  <figure class="paineis">
+    <figcaption><h2>Os gráficos da análise</h2></figcaption>
+    <a href="imagens/analise/1-lucro-por-categoria.png"><img src="imagens/analise/1-lucro-por-categoria.png" width="1600" height="900" loading="lazy" alt="Variação do lucro bruto por categoria, em R$ mil: os Básicos perderam 409 e as outras seis categorias ganharam de 8 a 35."></a>
+    <a href="imagens/analise/1-vendedores.png"><img src="imagens/analise/1-vendedores.png" width="1600" height="900" loading="lazy" alt="Desconto e margem por vendedor em 2025. Um vendedor de Trindade dá 15% de desconto e fica com 10% de margem."></a>
+  </figure>
   <figure class="paineis">
     <figcaption><h2>O painel em Power BI</h2></figcaption>
     <img src="imagens/1-varejo-painel.png" width="1315" height="730" loading="lazy" alt="Página Visão executiva: indicadores do ano, receita e margem por mês e variação do lucro por categoria.">
@@ -76,9 +81,9 @@ GROUP BY ano
 ORDER BY ano;</code></pre>
     </div>
   </div>
-
-  
+  <div class="links"><a href="https://github.com/VitorArgolo-BI/casa-cerrado-vendas">Repositório no GitHub</a><a href="index.html#projetos">Voltar aos projetos</a></div>
 </div></main>
+<script>const GRAFICO = {"inicio": [2024, 0], "destaque": 12, "series": [{"titulo": "Receita líquida por mês", "leitura": "de receita", "col": "Receita líquida", "max": 1500000, "tipo": "reais"}, {"titulo": "Margem bruta (% da receita)", "leitura": "de margem", "col": "Margem bruta", "max": 25, "tipo": "pct"}], "grupos": [[0, "2024: margem de 23,8%"], [12, "2025: margem de 20,2%"]], "dados": [[905384, 23.5], [837391, 23.8], [987014, 24.0], [1072498, 23.9], [1265534, 24.0], [1188623, 23.7], [1351160, 23.7], [1327178, 23.8], [1159261, 23.9], [1153832, 23.7], [988088, 23.8], [816177, 24.1], [906620, 22.1], [882330, 22.1], [1092218, 20.0], [1175891, 19.4], [1342173, 19.9], [1271521, 19.6], [1493698, 20.1], [1367121, 19.8], [1305703, 20.4], [1261993, 19.4], [990590, 20.2], [896566, 20.1]]};</script>
 <script src="projetos.js"></script>
 <script src="site.js"></script>
 </body>

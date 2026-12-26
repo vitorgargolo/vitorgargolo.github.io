@@ -76,7 +76,8 @@ section:not(.abertura){padding:clamp(52px,7vw,84px) 0}
 .centro .ic{box-sizing:content-box;color:var(--sinal);width:30px;height:30px;margin-bottom:12px}
 .centro small{display:block;margin:14px 0 4px;font-size:13px;color:var(--cinza)}
 .sub{margin-top:48px;text-align:center;font-weight:600}
-.sub+.tres{margin-top:18px}
+.sub+.duas{margin-top:18px}
+.lista h3+p{margin-top:2px;font-size:14px}
 .lista{background:var(--folha)}
 .lista li{position:relative;margin-top:12px;padding-left:20px;font-size:15px}
 .lista li::before{content:">";position:absolute;left:0;font-weight:600;color:var(--sinal)}
@@ -151,12 +152,19 @@ section:not(.abertura){padding:clamp(52px,7vw,84px) 0}
 .fim a{display:inline-flex;align-items:center;min-height:44px}
 /* estudo de caso */
 .caso{padding:clamp(36px,5vw,64px) 0}
+.caso{--sinal:var(--principal,#1f6fd6)}
+:root[data-tema=escuro] .caso{--sinal:color-mix(in srgb,var(--principal,#6cb0ff) 42%,#fff)}
+.faixa{position:relative;margin-bottom:clamp(28px,4vw,44px);padding:18px clamp(18px,3vw,30px) 22px;border-radius:16px;overflow:hidden;background:var(--escura);color:#fff}
+.faixa::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--filete)}
+.faixa small{display:block;font-size:14px;font-weight:400;color:#ffffffc4}
+.caso .links{justify-content:center;margin-top:48px}
+.solto .nota{margin-top:14px}
 .caso h1{font-size:clamp(32px,5vw,48px);text-align:center;text-wrap:balance}
 .grafico{margin-top:36px;padding:clamp(16px,3vw,28px);border:1px solid var(--linha);border-radius:16px}
 .grafico h2,.paineis h2{font-size:clamp(20px,2.4vw,26px);text-align:left}
 .leitura{margin-top:8px;font-variant-numeric:tabular-nums;color:var(--cinza)}
 .leitura b{color:var(--tinta);font-size:19px}
-#escala{display:block;width:100%;height:300px;margin-top:16px;touch-action:pan-y}
+#escala{display:block;width:100%;height:300px;overflow:visible;margin-top:16px;touch-action:pan-y}
 #escala text{fill:var(--cinza);font-size:13px}
 .mes,.nota,summary{font-size:14px;color:var(--cinza)}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sinal);cursor:pointer}

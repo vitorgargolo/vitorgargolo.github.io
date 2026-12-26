@@ -16,8 +16,9 @@ Quase tudo muda no arquivo `projetos.js`:
 | Arquivo | Conteúdo |
 |---|---|
 | `index.html` | Textos e estrutura da página principal |
-| `caso.html` | Estudo de caso do Projeto 1, com gráfico interativo |
-| `projetos.js` | Projetos, contatos e números do gráfico |
+| `caso.html` | Estudo de caso do Projeto 1 (Casa Cerrado), com gráfico interativo |
+| `caso-*.html` | Estudos de caso dos outros cinco projetos, com a mesma estrutura. Os números do gráfico ficam em `GRAFICO`, no fim de cada página |
+| `projetos.js` | Projetos e contatos |
 | `imagens/` | Foto, painéis, marcas das empresas fictícias e ícones ([Simple Icons](https://simpleicons.org), CC0, e desenhos próprios) |
 | `site.js` | Montagem das listas, gráfico, menu e modo escuro |
 | `estilo.css` | Aparência |

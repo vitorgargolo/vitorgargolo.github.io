@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Horizonte Planalto: pagamentos sem conferência</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estudo de caso de suprimentos: 43 dos 135 contratos ativos têm pendência, e a conferência caiu nas obras do DF.">
+<meta name="theme-color" content="#10213f">
+<meta property="og:title" content="Horizonte Planalto: pagamentos sem conferência">
+<meta property="og:description" content="Estudo de caso de suprimentos: 43 dos 135 contratos ativos têm pendência, e a conferência caiu nas obras do DF.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vitorargolo-bi.github.io/imagens/vitor.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%2310213f'/><path d='M3 8h2v5H3zM7 5h2v8H7zM11 3h2v10h-2z' fill='%239cc9ff'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script>try { if (localStorage.getItem('tema') === 'escuro') document.documentElement.dataset.tema = 'escuro'; } catch (e) {}</script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="dentro">
+  <a class="avatar" href="index.html" aria-label="Início"><img src="imagens/vitor.jpg" alt=""></a>
+  <button id="tema" aria-label="Ativar modo escuro" title="Ativar modo escuro"><i class="ic" style="--i:url(imagens/icones/lua.svg)"></i></button>
+  <nav class="curta"><a href="index.html#projetos">Voltar aos projetos</a></nav>
+</div></header>
+<main class="caso" style="--escura:#24292e;--principal:#a04f22"><div class="dentro">
+  <div class="faixa" style="--filete:#b5602f"><div class="empresa"><img src="imagens/marcas/4-horizonte-planalto.svg" alt="" width="48" height="36"><p>Construtora Horizonte Planalto<small>Suprimentos</small></p></div></div>
+  <h1>Quais contratos trazem mais risco</h1>
+  <p class="intro">A Construtora Horizonte Planalto tem 8 obras em Goiás e no Distrito Federal. A análise cobre 240 contratos, 98 fornecedores e R$ 99,5 milhões em pagamentos, até 30 de novembro de 2026.</p>
+  <figure class="grafico">
+    <figcaption>
+      <h2>Nas obras do DF, a conferência antes do pagamento caiu de 88% para 33%</h2>
+      <p id="leitura" class="leitura" aria-live="polite"></p>
+    </figcaption>
+    <svg id="escala" role="img" aria-label="Parte dos pagamentos com conferência documental por mês, de julho de 2025 a novembro de 2026. No DF, cai de perto de 88% para 33% a partir de abril de 2026. Em Goiás, fica acima de 85% no período todo."></svg>
+    <label class="mes" for="mes">Mês em destaque</label>
+    <input id="mes" type="range" min="0" max="16" value="9">
+    <p class="nota">Empresa e dados fictícios, criados para estudo.</p>
+    <details>
+      <summary>Ver os números em tabela</summary>
+      <table><thead><tr><th>Mês</th><th>DF</th><th>Goiás</th></tr></thead><tbody id="tabela"></tbody></table>
+    </details>
+  </figure>
+  <dl class="achados">
+    <div><dt>43 de 135</dt><dd><strong>Quase um terço dos contratos ativos tem pendência.</strong> Eles somam R$ 26,6 milhões. A mais comum é certidão vencida ou ausente, em 17 contratos.</dd></div>
+    <div><dt>19,8%</dt><dd><strong>Sem conferência, 1 em cada 5 pagamentos saiu irregular.</strong> É o resultado do DF desde abril de 2026. Entre os pagamentos conferidos, foram 1,2%.</dd></div>
+    <div><dt>18</dt><dd><strong>Os aditivos passam do limite aos poucos.</strong> Em 18 contratos, a soma passou de 25% do valor original. Nenhum aditivo, sozinho, passou de 15%.</dd></div>
+    <div><dt>R$ 1,4 mi</dt><dd><strong>Houve pagamento depois do fim do contrato.</strong> Foram 13 contratos vencidos, sem aditivo de prazo, que continuaram recebendo.</dd></div>
+  </dl>
+  <figure class="paineis">
+    <figcaption><h2>Os gráficos da análise</h2></figcaption>
+    <a href="imagens/analise/4-pendencias-por-tipo.png"><img src="imagens/analise/4-pendencias-por-tipo.png" width="1600" height="817" loading="lazy" alt="Contratos ativos por pendência: certidão vencida ou ausente 17, prazo vencido 13, aditivos acima de 25% 11 e fornecedor com cadastro irregular 7."></a>
+    <a href="imagens/analise/4-aditivos.png"><img src="imagens/analise/4-aditivos.png" width="1600" height="1167" loading="lazy" alt="Soma dos aditivos e maior aditivo individual nos 18 contratos que passaram do limite de 25%."></a>
+  </figure>
+  <figure class="paineis">
+    <figcaption><h2>O painel em Power BI</h2></figcaption>
+    <a href="imagens/4-contratos-painel.png"><img src="imagens/4-contratos-painel.png" width="1600" height="900" loading="lazy" alt="Prévia do painel de contratos: 43 dos 135 contratos ativos têm pendência, somando R$ 26,6 milhões. Cada obra aparece como um prédio em que cada janela é um contrato."></a>
+    <a href="imagens/4-contratos-painel-2.png"><img src="imagens/4-contratos-painel-2.png" width="1600" height="900" loading="lazy" alt="Página Certidões e pagamentos: conferência por mês, pagamentos irregulares no DF e certidões a cobrar."></a>
+    <p class="nota">As imagens são prévias do layout, montadas com os números do projeto.</p>
+  </figure>
+  <div class="duas solto">
+    <div>
+      <h3>O que eu recomendaria</h3>
+      <ul>
+        <li>Bloquear pagamento sem conferência, começando pelo DF, onde R$ 1,5 milhão saiu irregular e sem conferência de abril a novembro.</li>
+        <li>Cobrar as certidões vencidas ou ausentes e avisar 15 dias antes do vencimento.</li>
+        <li>Somar os aditivos anteriores antes de aprovar um novo.</li>
+      </ul>
+      <p class="nota">Os valores mostram exposição a risco, e não economia. A diferença entre pagamentos com e sem conferência é uma associação, e não prova sozinha a causa.</p>
+    </div>
+    <div>
+      <h3>A consulta que comparou os pagamentos</h3>
+<pre tabindex="0"><code>-- irregular = faltava certidão válida no dia
+-- do pagamento (DF, desde abril de 2026)
+WITH pagos AS (
+  SELECT
+    p.conferencia_documental AS conferido,
+    (SELECT COUNT(DISTINCT ce.tipo_certidao)
+     FROM certidoes AS ce
+     WHERE ce.cod_fornecedor = c.cod_fornecedor
+       AND p.data_pagamento BETWEEN
+         ce.data_emissao AND ce.data_validade
+    ) AS validas
+  FROM pagamentos AS p
+  JOIN contratos AS c
+    ON c.cod_contrato = p.cod_contrato
+  JOIN obras AS o ON o.cod_obra = c.cod_obra
+  WHERE o.uf = 'DF'
+    AND p.data_pagamento &gt;= '2026-04-01'
+)
+SELECT conferido, COUNT(*) AS pagamentos,
+  ROUND(100.0 * AVG(validas &lt; 5), 1)
+    AS irregulares_pct
+FROM pagos
+GROUP BY conferido;</code></pre>
+    </div>
+  </div>
+  <div class="links"><a href="https://github.com/VitorArgolo-BI/horizonte-contratos">Repositório no GitHub</a><a href="index.html#projetos">Voltar aos projetos</a></div>
+</div></main>
+<script>const GRAFICO = {"inicio": [2025, 6], "destaque": 9, "series": [{"titulo": "Pagamentos conferidos no DF (%)", "leitura": "conferidos no DF", "col": "DF", "max": 100, "tipo": "pct"}, {"titulo": "Pagamentos conferidos em Goiás (%)", "leitura": "em Goiás", "col": "Goiás", "max": 100, "tipo": "pct"}], "grupos": [[0, "DF até março: 88%"], [9, "DF desde abril: 33%"]], "dados": [[85.0, 97.3], [91.7, 98.7], [85.2, 96.3], [96.9, 95.5], [78.9, 90.5], [87.8, 90.8], [84.8, 95.6], [90.5, 91.0], [89.1, 97.8], [28.8, 92.7], [33.9, 90.7], [33.3, 85.9], [30.9, 88.0], [34.8, 96.2], [44.4, 95.2], [31.5, 96.3], [25.0, 89.2]]};</script>
+<script src="projetos.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

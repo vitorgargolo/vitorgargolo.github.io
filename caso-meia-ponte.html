@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Meia Ponte: a rotatividade veio dos contratos novos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estudo de caso de recursos humanos: por que o turnover subiu de 39,9% para 44,6% e onde agir primeiro.">
+<meta name="theme-color" content="#10213f">
+<meta property="og:title" content="Meia Ponte: a rotatividade veio dos contratos novos">
+<meta property="og:description" content="Estudo de caso de recursos humanos: por que o turnover subiu de 39,9% para 44,6% e onde agir primeiro.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vitorargolo-bi.github.io/imagens/vitor.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%2310213f'/><path d='M3 8h2v5H3zM7 5h2v8H7zM11 3h2v10h-2z' fill='%239cc9ff'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script>try { if (localStorage.getItem('tema') === 'escuro') document.documentElement.dataset.tema = 'escuro'; } catch (e) {}</script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="dentro">
+  <a class="avatar" href="index.html" aria-label="Início"><img src="imagens/vitor.jpg" alt=""></a>
+  <button id="tema" aria-label="Ativar modo escuro" title="Ativar modo escuro"><i class="ic" style="--i:url(imagens/icones/lua.svg)"></i></button>
+  <nav class="curta"><a href="index.html#projetos">Voltar aos projetos</a></nav>
+</div></header>
+<main class="caso" style="--escura:#3b1538;--principal:#7b3a78"><div class="dentro">
+  <div class="faixa" style="--filete:#e2553d"><div class="empresa"><img src="imagens/marcas/2-meia-ponte.svg" alt="" width="48" height="36"><p>Meia Ponte Serviços Terceirizados<small>Recursos humanos</small></p></div></div>
+  <h1>De onde vem a rotatividade da equipe</h1>
+  <p class="intro">A Meia Ponte fornece limpeza, portaria, recepção e carga e descarga em Goiás. A análise cobre dois anos de RH, com cerca de 450 funcionários em 24 postos de trabalho.</p>
+  <figure class="grafico">
+    <figcaption>
+      <h2>Os postos antigos ficaram estáveis, e os contratos novos puxaram o turnover</h2>
+      <p id="leitura" class="leitura" aria-live="polite"></p>
+    </figcaption>
+    <svg id="escala" role="img" aria-label="Desligamentos por mês, de janeiro de 2024 a dezembro de 2025, e quantos deles foram em contratos iniciados em 2025. Foram 172 em 2024 e 211 em 2025, dos quais 37 nos contratos novos."></svg>
+    <label class="mes" for="mes">Mês em destaque</label>
+    <input id="mes" type="range" min="0" max="23" value="16">
+    <p class="nota">Empresa e dados fictícios, criados para estudo.</p>
+    <details>
+      <summary>Ver os números em tabela</summary>
+      <table><thead><tr><th>Mês</th><th>Desligamentos</th><th>Em contratos novos</th></tr></thead><tbody id="tabela"></tbody></table>
+    </details>
+  </figure>
+  <dl class="achados">
+    <div><dt>86,4%</dt><dd><strong>Os contratos novos rodam mais que o dobro.</strong> Nos dois contratos iniciados em 2025, o turnover foi de 86,4%. Nos postos que já existiam, ficou em 40,4%, quase igual a 2024.</dd></div>
+    <div><dt>57%</dt><dd><strong>Cinco postos concentram as saídas.</strong> Eles têm 25% do efetivo e fizeram 57% dos desligamentos de 2025.</dd></div>
+    <div><dt>+69%</dt><dd><strong>Só uma equipe perde gente além do esperado.</strong> Foram 77 saídas, contra 45 esperadas para os cargos dela. Outro gestor também tem turnover alto, mas cuida dos cargos que mais rodam.</dd></div>
+    <div><dt>9,9%</dt><dd><strong>A falta aparece antes do pedido de demissão.</strong> No mês anterior à saída, a ausência chega a 9,9% das horas, contra 3,5% nos demais meses.</dd></div>
+  </dl>
+  <figure class="paineis">
+    <figcaption><h2>Os gráficos da análise</h2></figcaption>
+    <a href="imagens/analise/2-gestores.png"><img src="imagens/analise/2-gestores.png" width="1600" height="900" loading="lazy" alt="Turnover de 2025 e índice ajustado por cargo para seis gestores. Um deles tem turnover de 88,9% e índice 1,69; outro tem 67,5% e índice 1,06, perto do esperado."></a>
+    <a href="imagens/analise/2-tempo-de-casa.png"><img src="imagens/analise/2-tempo-de-casa.png" width="1600" height="900" loading="lazy" alt="Desligamentos de 2025 por tempo de casa."></a>
+  </figure>
+  <figure class="paineis">
+    <figcaption><h2>O painel em Power BI</h2></figcaption>
+    <a href="imagens/2-rh-painel.png"><img src="imagens/2-rh-painel.png" width="2560" height="1440" loading="lazy" alt="Prévia do painel de RH de 2025: turnover de 44,6%, 211 desligamentos e R$ 535 mil em reposição. Os contratos novos rodaram a 86,4%."></a>
+    <a href="imagens/2-rh-painel-2.png"><img src="imagens/2-rh-painel-2.png" width="1600" height="900" loading="lazy" alt="Página Onde se concentra: saídas por posto, desvio do esperado por gestor e turnover por gestor e cargo."></a>
+    <p class="nota">As imagens são prévias do layout, montadas com os números do projeto.</p>
+  </figure>
+  <div class="duas solto">
+    <div>
+      <h3>O que eu recomendaria</h3>
+      <ul>
+        <li>Ouvir as equipes dos quatro postos que ficaram acima do esperado e apoiar a liderança: cerca de R$ 81 mil a menos em reposição, se chegarem ao esperado.</li>
+        <li>Informar escala e trajeto na seleção e acompanhar os primeiros 90 dias: cerca de R$ 66 mil, se uma em cada três saídas iniciais for evitada.</li>
+        <li>Prever turnover maior no preço e no recrutamento de contratos novos.</li>
+      </ul>
+      <p class="nota">Os valores são simulações sobre 2025 e não devem ser somados. O índice por cargo indica onde investigar, e não prova culpa de ninguém.</p>
+    </div>
+    <div>
+      <h3>A consulta que separou os contratos</h3>
+<pre tabindex="0"><code>-- turnover de 2025: contratos novos e antigos
+WITH efetivo AS (
+  SELECT cod_posto, SUM(ativo_fim_mes) / 12.0 AS medio
+  FROM efetivo_mensal
+  WHERE competencia &gt;= '2025-01-01'
+  GROUP BY cod_posto
+), saidas AS (
+  SELECT cod_posto, COUNT(*) AS total
+  FROM funcionarios
+  WHERE data_desligamento &gt;= '2025-01-01'
+  GROUP BY cod_posto
+)
+SELECT
+  CASE WHEN p.data_inicio_contrato &gt;= '2025-01-01'
+    THEN 'Novo' ELSE 'Já existia' END AS contrato,
+  ROUND(100.0 * SUM(s.total)
+    / SUM(e.medio), 1) AS turnover_pct
+FROM postos AS p
+JOIN efetivo AS e ON e.cod_posto = p.cod_posto
+LEFT JOIN saidas AS s ON s.cod_posto = p.cod_posto
+GROUP BY contrato;</code></pre>
+    </div>
+  </div>
+  <div class="links"><a href="https://github.com/VitorArgolo-BI/rotatividade-rh">Repositório no GitHub</a><a href="index.html#projetos">Voltar aos projetos</a></div>
+</div></main>
+<script>const GRAFICO = {"inicio": [2024, 0], "destaque": 16, "series": [{"titulo": "Desligamentos por mês", "leitura": "desligamentos", "col": "Desligamentos", "max": 30, "tipo": "numero"}, {"titulo": "Em contratos iniciados em 2025", "leitura": "em contratos novos", "col": "Em contratos novos", "max": 30, "tipo": "numero"}], "grupos": [[0, "2024: turnover de 39,9%"], [12, "2025: turnover de 44,6%"]], "dados": [[18, 0], [14, 0], [11, 0], [9, 0], [13, 0], [16, 0], [24, 0], [10, 0], [15, 0], [12, 0], [18, 0], [12, 0], [10, 0], [13, 2], [23, 3], [13, 3], [27, 8], [19, 5], [23, 2], [18, 5], [18, 1], [18, 4], [17, 3], [12, 1]]};</script>
+<script src="projetos.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

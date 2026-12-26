@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Santa Aurora: a nota não trava no Financeiro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estudo de caso de gestão hospitalar: em que etapa as notas fiscais ficam paradas e quanto custa o atraso.">
+<meta name="theme-color" content="#10213f">
+<meta property="og:title" content="Santa Aurora: a nota não trava no Financeiro">
+<meta property="og:description" content="Estudo de caso de gestão hospitalar: em que etapa as notas fiscais ficam paradas e quanto custa o atraso.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vitorargolo-bi.github.io/imagens/vitor.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%2310213f'/><path d='M3 8h2v5H3zM7 5h2v8H7zM11 3h2v10h-2z' fill='%239cc9ff'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script>try { if (localStorage.getItem('tema') === 'escuro') document.documentElement.dataset.tema = 'escuro'; } catch (e) {}</script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="dentro">
+  <a class="avatar" href="index.html" aria-label="Início"><img src="imagens/vitor.jpg" alt=""></a>
+  <button id="tema" aria-label="Ativar modo escuro" title="Ativar modo escuro"><i class="ic" style="--i:url(imagens/icones/lua.svg)"></i></button>
+  <nav class="curta"><a href="index.html#projetos">Voltar aos projetos</a></nav>
+</div></header>
+<main class="caso" style="--escura:#0a3442;--principal:#00668c"><div class="dentro">
+  <div class="faixa" style="--filete:linear-gradient(90deg, #2f8fa3, #e8638a, #f3b48c)"><div class="empresa"><img src="imagens/marcas/3-santa-aurora.svg" alt="" width="48" height="36"><p>Hospital Santa Aurora<small>Gestão hospitalar</small></p></div></div>
+  <h1>Onde as notas fiscais ficam paradas</h1>
+  <p class="intro">O Hospital Santa Aurora tem 180 leitos em Anápolis. A análise acompanha 5.400 notas de fornecedores de 2025 em cinco etapas, do recebimento ao Financeiro.</p>
+  <figure class="grafico">
+    <figcaption>
+      <h2>No Centro Cirúrgico, o ateste passou de 13 para 20 dias em setembro</h2>
+      <p id="leitura" class="leitura" aria-live="polite"></p>
+    </figcaption>
+    <svg id="escala" role="img" aria-label="Dias médios de ateste por mês de recebimento da nota, de janeiro a outubro de 2025. No Centro Cirúrgico, perto de 13 dias até agosto e cerca de 20 em setembro e outubro. Nos outros setores, perto de 5 dias o ano todo."></svg>
+    <label class="mes" for="mes">Mês em destaque</label>
+    <input id="mes" type="range" min="0" max="9" value="8">
+    <p class="nota">Ateste é a confirmação, pelo setor que pediu a compra, de que o produto ou serviço foi entregue. Novembro e dezembro ficam fora porque parte das notas ainda estava sem ateste. Empresa e dados fictícios, criados para estudo.</p>
+    <details>
+      <summary>Ver os números em tabela</summary>
+      <table><thead><tr><th>Mês</th><th>Centro Cirúrgico</th><th>Outros setores</th></tr></thead><tbody id="tabela"></tbody></table>
+    </details>
+  </figure>
+  <dl class="achados">
+    <div><dt>46,5%</dt><dd><strong>O ateste consome quase metade do tempo.</strong> O Financeiro, que recebia a cobrança pelos atrasos, fica com 9,5% do tempo de liberação.</dd></div>
+    <div><dt>R$ 129 mil</dt><dd><strong>Reter nota custa caro.</strong> As notas retidas são 31% do total e geraram 99% da multa e dos juros pagos em 2025.</dd></div>
+    <div><dt>73%</dt><dd><strong>Dois motivos explicam os dias parados.</strong> Nota sem pedido de compra responde por 39% deles, e ateste pendente no setor, por 34%.</dd></div>
+    <div><dt>77%</dt><dd><strong>Dois setores concentram os encargos.</strong> Centro Cirúrgico e Manutenção Predial recebem 25% das notas e pagam cerca de 40% delas em atraso.</dd></div>
+  </dl>
+  <figure class="paineis">
+    <figcaption><h2>Os gráficos da análise</h2></figcaption>
+    <a href="imagens/analise/3-tempo-por-etapa.png"><img src="imagens/analise/3-tempo-por-etapa.png" width="1600" height="900" loading="lazy" alt="Parte do tempo de liberação por etapa: ateste 46,5%, conferência 24,4%, fiscal 14,6%, financeiro 9,5% e recebimento 5,0%."></a>
+    <a href="imagens/analise/3-motivos-de-retencao.png"><img src="imagens/analise/3-motivos-de-retencao.png" width="1600" height="900" loading="lazy" alt="Dias parados por motivo: sem pedido de compra 7.797, ateste pendente na área 6.856, dados fiscais incorretos 2.175 e outros três motivos menores."></a>
+  </figure>
+  <figure class="paineis">
+    <figcaption><h2>O painel em Power BI</h2></figcaption>
+    <a href="imagens/3-hospital-painel.png"><img src="imagens/3-hospital-painel.png" width="2560" height="1440" loading="lazy" alt="Prévia do painel de notas de 2025: 30,9% das notas retidas e R$ 130.929 em multa e juros. O ateste leva 6,5 dias em média, 46,5% do tempo de liberação."></a>
+    <a href="imagens/3-hospital-painel-2.png"><img src="imagens/3-hospital-painel-2.png" width="1600" height="900" loading="lazy" alt="Página Onde trava: dias em cada etapa por setor, ateste do Centro Cirúrgico por mês e simulação de limite."></a>
+    <p class="nota">As imagens são prévias do layout, montadas com os números do projeto.</p>
+  </figure>
+  <div class="duas solto">
+    <div>
+      <h3>O que eu recomendaria</h3>
+      <ul>
+        <li>Limitar o ateste a 7 dias corridos, com substituto definido: os pagamentos em atraso cairiam de 730 para 411 notas, com R$ 66 mil a menos em encargos.</li>
+        <li>Exigir pedido de compra antes da entrega, com exceção registrada para urgências: atrasos de 730 para 499 notas.</li>
+        <li>Investigar o que mudou no Centro Cirúrgico em setembro. Os dados mostram a mudança, mas não a causa.</li>
+      </ul>
+      <p class="nota">A simulação mantém o tempo das outras etapas. Na prática, parte da fila pode se deslocar.</p>
+    </div>
+    <div>
+      <h3>A consulta que achou o gargalo</h3>
+<pre tabindex="0"><code>-- parte do tempo de liberação em cada etapa
+SELECT
+  m.etapa,
+  ROUND(AVG(m.dias_na_etapa), 1) AS dias_medios,
+  ROUND(100.0 * SUM(m.dias_na_etapa)
+    / (SELECT SUM(dias_liberacao)
+       FROM notas), 1) AS tempo_pct
+FROM movimentacoes AS m
+JOIN notas AS n ON n.id_nota = m.id_nota
+WHERE n.data_liberacao IS NOT NULL
+GROUP BY m.etapa
+ORDER BY tempo_pct DESC;</code></pre>
+    </div>
+  </div>
+  <div class="links"><a href="https://github.com/VitorArgolo-BI/santa-aurora-notas">Repositório no GitHub</a><a href="index.html#projetos">Voltar aos projetos</a></div>
+</div></main>
+<script>const GRAFICO = {"inicio": [2025, 0], "destaque": 8, "series": [{"titulo": "Dias de ateste no Centro Cirúrgico", "leitura": "no Centro Cirúrgico", "col": "Centro Cirúrgico", "max": 22, "tipo": "dias"}, {"titulo": "Dias de ateste nos outros setores", "leitura": "nos outros setores", "col": "Outros setores", "max": 22, "tipo": "dias"}], "grupos": [[0, "Até agosto: perto de 13"], [8, "Set. e out.: cerca de 20"]], "dados": [[14.0, 5.3], [14.3, 5.4], [13.6, 4.8], [13.6, 5.5], [12.4, 5.5], [13.1, 5.1], [10.7, 5.3], [12.2, 5.1], [21.4, 5.1], [19.6, 5.1]]};</script>
+<script src="projetos.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

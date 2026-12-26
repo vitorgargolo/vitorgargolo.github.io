@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AgroRota: o atraso está na fila do porto</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estudo de caso de logística: por que os atrasos custaram R$ 868 mil em 2025 e onde o tempo se perde.">
+<meta name="theme-color" content="#10213f">
+<meta property="og:title" content="AgroRota: o atraso está na fila do porto">
+<meta property="og:description" content="Estudo de caso de logística: por que os atrasos custaram R$ 868 mil em 2025 e onde o tempo se perde.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vitorargolo-bi.github.io/imagens/vitor.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%2310213f'/><path d='M3 8h2v5H3zM7 5h2v8H7zM11 3h2v10h-2z' fill='%239cc9ff'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script>try { if (localStorage.getItem('tema') === 'escuro') document.documentElement.dataset.tema = 'escuro'; } catch (e) {}</script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="dentro">
+  <a class="avatar" href="index.html" aria-label="Início"><img src="imagens/vitor.jpg" alt=""></a>
+  <button id="tema" aria-label="Ativar modo escuro" title="Ativar modo escuro"><i class="ic" style="--i:url(imagens/icones/lua.svg)"></i></button>
+  <nav class="curta"><a href="index.html#projetos">Voltar aos projetos</a></nav>
+</div></header>
+<main class="caso" style="--escura:#2c1a13;--principal:#8a4724"><div class="dentro">
+  <div class="faixa" style="--filete:repeating-linear-gradient(90deg, #f0c08a 0 22px, #2c1a13 22px 40px)"><div class="empresa"><img src="imagens/marcas/6-agrorota.svg" alt="" width="48" height="36"><p>AgroRota Transportes<small>Logística do agro</small></p></div></div>
+  <h1>Onde o frete perde tempo e dinheiro</h1>
+  <p class="intro">A AgroRota transporta grãos a partir de Rio Verde. A análise cobre 16,8 mil viagens em dois anos, com 14 rotas, 56 caminhões e 62 motoristas.</p>
+  <figure class="grafico">
+    <figcaption>
+      <h2>Na safra de 2025, só metade das entregas nos portos chegou no prazo</h2>
+      <p id="leitura" class="leitura" aria-live="polite"></p>
+    </figcaption>
+    <svg id="escala" role="img" aria-label="Entregas no prazo por mês, de janeiro de 2024 a dezembro de 2025, nos portos e nos demais destinos. Nos meses de safra, os portos caem para 67,9% em 2024 e 52,2% em 2025. Fora da safra, ficam perto de 93%."></svg>
+    <label class="mes" for="mes">Mês em destaque</label>
+    <input id="mes" type="range" min="0" max="23" value="18">
+    <p class="nota">As barras em tom mais forte são os meses de safra: fevereiro a abril (soja) e julho e agosto (milho). Empresa e dados fictícios, criados para estudo.</p>
+    <details>
+      <summary>Ver os números em tabela</summary>
+      <table><thead><tr><th>Mês</th><th>Portos</th><th>Demais destinos</th></tr></thead><tbody id="tabela"></tbody></table>
+    </details>
+  </figure>
+  <dl class="achados">
+    <div><dt>R$ 868 mil</dt><dd><strong>O custo do atraso subiu 35%.</strong> A conta soma multas e caminhão parado. Em 2024, foram R$ 642 mil.</dd></div>
+    <div><dt>59%</dt><dd><strong>Três rotas de porto concentram o prejuízo.</strong> Elas fazem 19% das viagens e 59% do custo do atraso em 2025.</dd></div>
+    <div><dt>+9,4 h</dt><dd><strong>O tempo se perde na fila, não na estrada.</strong> É o que a descarga no porto demora a mais na safra. O tempo de estrada fica praticamente igual.</dd></div>
+    <div><dt>65,2%</dt><dd><strong>Carregar rota curta à tarde atrasa.</strong> Até 250 km, as entregas no prazo caem de 91,1% de manhã para 65,2% a partir das 13h, porque o caminhão chega com o destino fechado.</dd></div>
+  </dl>
+  <figure class="paineis">
+    <figcaption><h2>Os gráficos da análise</h2></figcaption>
+    <a href="imagens/analise/6-onde-o-tempo-aumenta.png"><img src="imagens/analise/6-onde-o-tempo-aumenta.png" width="1600" height="900" loading="lazy" alt="Horas a mais na safra por etapa: na fila e descarga, 9,4 horas nos portos e 1,5 nos demais destinos. No carregamento e na estrada, a diferença é menor que uma hora."></a>
+    <a href="imagens/analise/6-turno-carregamento.png"><img src="imagens/analise/6-turno-carregamento.png" width="1600" height="900" loading="lazy" alt="Entregas no prazo por distância e turno de carregamento. Até 250 km, 91,1% de manhã e 65,2% à tarde."></a>
+  </figure>
+  <figure class="paineis">
+    <figcaption><h2>O painel em Power BI</h2></figcaption>
+    <a href="imagens/6-logistica-painel.png"><img src="imagens/6-logistica-painel.png" width="1920" height="1080" loading="lazy" alt="Prévia do painel de fretes de 2025: os atrasos custaram R$ 868 mil, alta de 35,3%, e 80,5% das entregas chegaram no prazo. Nos portos, na safra, foram 52,2%."></a>
+    <a href="imagens/6-logistica-painel-2.png"><img src="imagens/6-logistica-painel-2.png" width="1600" height="900" loading="lazy" alt="Página Rotas e safra: custo do atraso por rota, etapas da viagem e fila nos portos por mês."></a>
+    <p class="nota">As imagens são prévias do layout, montadas com os números do projeto.</p>
+  </figure>
+  <div class="duas solto">
+    <div>
+      <h3>O que eu recomendaria</h3>
+      <ul>
+        <li>Negociar janelas de descarga nos portos antes da safra: cerca de R$ 226 mil, se a fila voltar ao nível de 2024.</li>
+        <li>Marcar pela manhã o carregamento das rotas de até 250 km: cerca de R$ 83 mil.</li>
+        <li>Conversar com os 3 motoristas que ficaram acima do esperado e entender a causa. O ranking bruto aponta outros nomes, que apenas viajam mais para os portos.</li>
+      </ul>
+      <p class="nota">Os valores são simulações sobre 2025, com o mesmo volume de viagens, e não devem ser somados.</p>
+    </div>
+    <div>
+      <h3>A consulta que achou a fila</h3>
+<pre tabindex="0"><code>-- horas médias por etapa nas viagens aos portos
+SELECT
+  CASE WHEN v.periodo = 'Entressafra'
+    THEN 'Entressafra' ELSE 'Safra' END AS epoca,
+  ROUND(AVG(v.horas_carga), 1) AS carga,
+  ROUND(AVG(v.horas_estrada), 1) AS estrada,
+  ROUND(AVG(v.horas_descarga), 1) AS fila_e_descarga
+FROM viagens AS v
+JOIN rotas AS r ON r.cod_rota = v.cod_rota
+WHERE r.tipo_destino = 'Porto'
+  AND v.avaliada_sla = 1
+GROUP BY epoca;</code></pre>
+    </div>
+  </div>
+  <div class="links"><a href="https://github.com/VitorArgolo-BI/agrorota-fretes">Repositório no GitHub</a><a href="index.html#projetos">Voltar aos projetos</a></div>
+</div></main>
+<script>const GRAFICO = {"inicio": [2024, 0], "destaque": 18, "fortes": [1, 2, 3, 6, 7, 13, 14, 15, 18, 19], "series": [{"titulo": "Entregas no prazo nos portos (%)", "leitura": "no prazo nos portos", "col": "Portos", "max": 100, "tipo": "pct"}, {"titulo": "Entregas no prazo nos demais destinos (%)", "leitura": "nos demais", "col": "Demais destinos", "max": 100, "tipo": "pct"}], "grupos": [[0, "Portos, safra 2024: 67,9%"], [12, "Safra 2025: 52,2%"]], "dados": [[90.9, 89.1], [66.9, 77.5], [65.3, 76.5], [70.0, 73.8], [92.4, 88.1], [91.1, 89.1], [65.8, 79.4], [71.6, 80.6], [92.8, 88.8], [93.9, 84.8], [92.7, 88.8], [92.9, 84.0], [93.4, 88.3], [49.7, 74.6], [50.6, 73.7], [56.8, 76.8], [95.5, 90.4], [92.9, 91.9], [47.1, 79.4], [56.5, 77.0], [95.3, 87.1], [90.4, 87.4], [89.4, 84.2], [93.3, 87.5]]};</script>
+<script src="projetos.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

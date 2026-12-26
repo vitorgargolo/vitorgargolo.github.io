@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Araguaia Alimentos: vendas em alta, caixa vazio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estudo de caso financeiro: por que o caixa caiu de R$ 1,14 milhão para R$ 14 mil em um ano de vendas em alta.">
+<meta name="theme-color" content="#10213f">
+<meta property="og:title" content="Araguaia Alimentos: vendas em alta, caixa vazio">
+<meta property="og:description" content="Estudo de caso financeiro: por que o caixa caiu de R$ 1,14 milhão para R$ 14 mil em um ano de vendas em alta.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vitorargolo-bi.github.io/imagens/vitor.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%2310213f'/><path d='M3 8h2v5H3zM7 5h2v8H7zM11 3h2v10h-2z' fill='%239cc9ff'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script>try { if (localStorage.getItem('tema') === 'escuro') document.documentElement.dataset.tema = 'escuro'; } catch (e) {}</script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="dentro">
+  <a class="avatar" href="index.html" aria-label="Início"><img src="imagens/vitor.jpg" alt=""></a>
+  <button id="tema" aria-label="Ativar modo escuro" title="Ativar modo escuro"><i class="ic" style="--i:url(imagens/icones/lua.svg)"></i></button>
+  <nav class="curta"><a href="index.html#projetos">Voltar aos projetos</a></nav>
+</div></header>
+<main class="caso" style="--escura:#10213f;--principal:#2a66ae"><div class="dentro">
+  <div class="faixa" style="--filete:#d8a73c"><div class="empresa"><img src="imagens/marcas/5-araguaia.svg" alt="" width="48" height="36"><p>Distribuidora Araguaia Alimentos<small>Financeiro</small></p></div></div>
+  <h1>Para onde foi o dinheiro do caixa</h1>
+  <p class="intro">A Distribuidora Araguaia Alimentos atende 160 clientes a partir de Goiânia. A análise cobre dois anos do financeiro: 37,7 mil títulos a receber e 1,6 mil contas a pagar.</p>
+  <figure class="grafico">
+    <figcaption>
+      <h2>As vendas subiram 14,3% em 2025, e o caixa caiu para R$ 14 mil</h2>
+      <p id="leitura" class="leitura" aria-live="polite"></p>
+    </figcaption>
+    <svg id="escala" role="img" aria-label="Vendas e saldo em conta no fim de cada mês, de janeiro de 2024 a dezembro de 2025. As vendas sobem de R$ 26,6 para R$ 30,4 milhões no ano. O saldo cai de R$ 1,14 milhão em dezembro de 2024 para R$ 14 mil em dezembro de 2025."></svg>
+    <label class="mes" for="mes">Mês em destaque</label>
+    <input id="mes" type="range" min="0" max="23" value="14">
+    <p class="nota">Empresa e dados fictícios, criados para estudo.</p>
+    <details>
+      <summary>Ver os números em tabela</summary>
+      <table><thead><tr><th>Mês</th><th>Vendas</th><th>Saldo no fim do mês</th></tr></thead><tbody id="tabela"></tbody></table>
+    </details>
+  </figure>
+  <dl class="achados">
+    <div><dt>44,5 dias</dt><dd><strong>A empresa passou a receber mais tarde.</strong> O prazo médio de recebimento era de 27,6 dias. Em fevereiro, os supermercados passaram a pagar em 30 e 60 dias.</dd></div>
+    <div><dt>25,5 dias</dt><dd><strong>E passou a pagar mais cedo.</strong> O prazo médio de pagamento era de 32 dias. Três fornecedores, com 43% das compras, encurtaram o prazo.</dd></div>
+    <div><dt>68%</dt><dd><strong>Cinco clientes concentram a inadimplência.</strong> Eles devem R$ 289 mil dos R$ 423 mil vencidos há mais de 30 dias.</dd></div>
+    <div><dt>93 dias</dt><dd><strong>A conta ficou negativa em um quarto do ano.</strong> O pior dia foi 10 de julho de 2025, com R$ 308 mil negativos.</dd></div>
+  </dl>
+  <figure class="paineis">
+    <figcaption><h2>Os gráficos da análise</h2></figcaption>
+    <a href="imagens/analise/5-ponte-do-caixa.png"><img src="imagens/analise/5-ponte-do-caixa.png" width="1600" height="933" loading="lazy" alt="Ponte do caixa de 2025, em R$ mil: começa em 1.143, soma 861 de resultado, perde 1.718 com clientes devendo mais e 271 com fornecedores recebendo antes, e termina em 14."></a>
+    <a href="imagens/analise/5-prazos-medios.png"><img src="imagens/analise/5-prazos-medios.png" width="1600" height="900" loading="lazy" alt="Prazo médio de recebimento e de pagamento por trimestre. No fim de 2025, a empresa recebe em 44,5 dias e paga em 25,5."></a>
+  </figure>
+  <figure class="paineis">
+    <figcaption><h2>O painel em Power BI</h2></figcaption>
+    <a href="imagens/5-financeiro-painel.png"><img src="imagens/5-financeiro-painel.png" width="1600" height="900" loading="lazy" alt="Prévia do painel de caixa de 2025: vendas de R$ 30,4 milhões, alta de 14,3%, e caixa de R$ 14 mil, contra R$ 1,14 milhão em 2024. A inadimplência passou de 2,3% para 10,7%."></a>
+    <a href="imagens/5-financeiro-painel-2.png"><img src="imagens/5-financeiro-painel-2.png" width="1600" height="900" loading="lazy" alt="Página Inadimplência: clientes que mais devem, tempo de atraso e inadimplência por mês."></a>
+    <p class="nota">As imagens são prévias do layout, montadas com os números do projeto.</p>
+  </figure>
+  <div class="duas solto">
+    <div>
+      <h3>O que eu recomendaria</h3>
+      <ul>
+        <li>Cobrar já os cinco maiores devedores: até R$ 289 mil.</li>
+        <li>Voltar os supermercados para 28 dias, ou cobrar pelo prazo maior: cerca de R$ 817 mil, uma única vez.</li>
+        <li>Bloquear venda a prazo para quem deve há mais de 30 dias.</li>
+      </ul>
+      <p class="nota">As estimativas supõem o mesmo volume de 2025. O prazo maior pode ter ajudado a vender, por isso a mudança deve ser negociada cliente a cliente.</p>
+    </div>
+    <div>
+      <h3>A consulta que mediu o prazo de recebimento</h3>
+<pre tabindex="0"><code>-- prazo médio de recebimento, em dias:
+-- saldo a receber / vendas dos últimos 90 dias * 90
+WITH datas (fim) AS (
+  VALUES ('2024-12-31'), ('2025-12-31')
+)
+SELECT
+  d.fim,
+  ROUND(90.0 * SUM(CASE
+      WHEN t.data_pagamento IS NULL
+        OR t.data_pagamento &gt; d.fim
+      THEN t.valor END)
+    / SUM(CASE
+      WHEN t.data_emissao &gt; date(d.fim, '-90 days')
+      THEN t.valor END), 1) AS prazo_medio
+FROM datas AS d
+JOIN titulos_receber AS t
+  ON t.data_emissao &lt;= d.fim
+GROUP BY d.fim;</code></pre>
+    </div>
+  </div>
+  <div class="links"><a href="https://github.com/VitorArgolo-BI/araguaia-caixa">Repositório no GitHub</a><a href="index.html#projetos">Voltar aos projetos</a></div>
+</div></main>
+<script>const GRAFICO = {"inicio": [2024, 0], "destaque": 14, "series": [{"titulo": "Vendas por mês", "leitura": "em vendas", "col": "Vendas", "max": 3000000, "tipo": "reais"}, {"titulo": "Saldo em conta no fim do mês", "leitura": "em conta", "col": "Saldo no fim do mês", "max": 1300000, "min": -100000, "tipo": "reais"}], "grupos": [[0, "Fim de 2024: R$ 1,14 mi"], [12, "Fim de 2025: R$ 14 mil"]], "dados": [[1989645, 426710], [1876434, 529165], [2108665, 689374], [2200397, 749688], [2102242, 928923], [2162431, 593957], [2333952, 735667], [2147402, 788110], [2240290, 877025], [2411351, 1206742], [2488174, 1250651], [2562860, 1142550], [2196022, 960064], [2357429, 1099329], [2312049, 344412], [2653514, 158297], [2528089, -49112], [2514715, 61424], [2600061, 155668], [2605513, 140894], [2448932, 12710], [2635997, 116035], [2729448, 450975], [2851400, 14332]]};</script>
+<script src="projetos.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

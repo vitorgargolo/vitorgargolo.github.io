@@ -67,38 +67,53 @@
     ].filter(Boolean).map(([i, t, v, u]) => `<a href="${u}">${icone(i)}<small>${t}</small>${v}</a>`).join('');
   }
 
+  // Gráfico do estudo de caso: cada página traz os seus números em GRAFICO.
   if ($('escala')) {
+    const { inicio, series, grupos, fortes, dados } = GRAFICO;
     const NOMES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-    const mes = i => `${NOMES[i % 12]}/${2024 + Math.floor(i / 12)}`;
-    const reais = v => 'R$ ' + v.toLocaleString('pt-BR');
-    const pct = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1 }) + '%';
-    $('tabela').innerHTML = MESES.map(([r, m], i) => `<tr><td>${mes(i)}</td><td>${reais(r)}</td><td>${pct(m)}</td></tr>`).join('');
-  
+    const mes = i => `${NOMES[(inicio[1] + i) % 12]}/${inicio[0] + Math.floor((inicio[1] + i) / 12)}`;
+    const decimal = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1 });
+    const FORMATOS = {
+      reais: v => (v < 0 ? '−' : '') + 'R$ ' + Math.abs(v).toLocaleString('pt-BR'),
+      pct: v => decimal(v) + '%',
+      dias: v => decimal(v) + ' dias',
+      numero: v => v.toLocaleString('pt-BR')
+    };
+    const valor = (i, k) => FORMATOS[series[k].tipo](dados[i][k]);
+    const forte = i => fortes ? fortes.includes(i) : i >= grupos[grupos.length - 1][0];
+    $('tabela').innerHTML = dados.map((d, i) => `<tr><td>${mes(i)}</td><td>${valor(i, 0)}</td><td>${valor(i, 1)}</td></tr>`).join('');
+
     const svg = $('escala'), cursor = $('mes');
-  
-    // Dois painéis com o mesmo eixo de meses: receita em cima, margem embaixo, ambos a partir de zero.
+
+    // Dois painéis com o mesmo eixo de meses, ambos com barras a partir de zero.
     function desenhar() {
-      const L = svg.clientWidth, A = svg.clientHeight, passo = L / 24, sel = +cursor.value;
+      const L = svg.clientWidth, A = svg.clientHeight, passo = L / dados.length, sel = +cursor.value;
       const alt = (A - 84) / 2, base1 = 24 + alt, base2 = base1 + 30 + alt;
       const vao = Math.max(2, passo * .22);
-      const barras = (k, max, base) => MESES.map((d, i) => {
-        const h = d[k] / max * alt;
-        const cor = i === sel ? 'var(--sinal)' : i < 12 ? 'var(--barra)' : 'var(--cinza)';
-        return `<rect x="${i * passo + vao / 2}" y="${base - h}" width="${passo - vao}" height="${h}" fill="${cor}"/>`;
+      const barras = (k, base) => {
+        const { max, min = 0 } = series[k], escala = alt / (max - min), zero = base + min * escala;
+        return dados.map((d, i) => {
+          const h = Math.abs(d[k]) * escala;
+          const cor = i === sel ? 'var(--sinal)' : forte(i) ? 'var(--cinza)' : 'var(--barra)';
+          return `<rect x="${i * passo + vao / 2}" y="${d[k] < 0 ? zero : zero - h}" width="${passo - vao}" height="${h}" fill="${cor}"/>`;
+        }).join('') + (min < 0 ? `<path d="M0 ${zero}H${L}" stroke="var(--cinza)" fill="none"/>` : '');
+      };
+      const rotulos = grupos.map(([i, texto], n) => {
+        const x = i * passo, noFim = n > 0 && L - x < texto.length * 7.5 + 8;
+        return `${n ? `<path d="M${x} ${base2}v26" stroke="var(--tinta)" fill="none"/>` : ''}
+        <text x="${noFim ? L : n ? x + 8 : 0}" y="${base2 + (noFim ? 40 : 20)}"${noFim ? ' text-anchor="end"' : ''}>${texto}</text>`;
       }).join('');
       svg.setAttribute('viewBox', `0 0 ${L} ${A}`);
-      svg.innerHTML = `<text x="0" y="13">Receita líquida por mês</text>${barras(0, 1500000, base1)}
-        <text x="0" y="${base1 + 21}">Margem bruta (% da receita)</text>${barras(1, 25, base2)}
-        <path d="M0 ${base2 + .5}H${L}M${L / 2} ${base2}v26" stroke="var(--tinta)" fill="none"/>
-        <text x="0" y="${base2 + 20}">2024: margem de 23,8%</text><text x="${L / 2 + 8}" y="${base2 + 20}">2025: margem de 20,2%</text>`;
-      const [r, m] = MESES[sel];
-      $('leitura').innerHTML = `${mes(sel)}: <b>${reais(r)}</b> de receita, <b>${pct(m)}</b> de margem`;
-      cursor.setAttribute('aria-valuetext', `${mes(sel)}, receita ${reais(r)}, margem ${pct(m)}`);
+      svg.innerHTML = `<text x="0" y="13">${series[0].titulo}</text>${barras(0, base1)}
+        <text x="0" y="${base1 + 21}">${series[1].titulo}</text>${barras(1, base2)}
+        <path d="M0 ${base2 + .5}H${L}" stroke="var(--tinta)" fill="none"/>${rotulos}`;
+      $('leitura').innerHTML = `${mes(sel)}: ${series.map((s, k) => `<b>${valor(sel, k)}</b> ${s.leitura}`).join(', ')}`;
+      cursor.setAttribute('aria-valuetext', `${mes(sel)}: ${series.map((s, k) => `${valor(sel, k)} ${s.leitura}`).join(', ')}`);
     }
-  
+
     function apontar(e) {
       const q = svg.getBoundingClientRect();
-      const i = Math.max(0, Math.min(23, Math.floor((e.clientX - q.left) / q.width * 24)));
+      const i = Math.max(0, Math.min(dados.length - 1, Math.floor((e.clientX - q.left) / q.width * dados.length)));
       if (i !== +cursor.value) { cursor.value = i; desenhar(); }
     }
     svg.addEventListener('pointermove', apontar);
