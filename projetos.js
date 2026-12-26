@@ -17,7 +17,7 @@ const PROJETOS = [
     achado: 'A receita subiu 7,2% e o lucro bruto caiu 9,4%. A perda está nos materiais básicos, onde o custo subiu mais que o preço e a campanha de desconto não se pagou.',
     recomendacao: 'Encerrar ou restringir a campanha dos Básicos, repassar o aumento de custo e exigir aprovação para desconto acima de 5%.',
     imagem: 'imagens/1-varejo-painel.png', alt: 'Painel de vendas de 2025: lucro bruto de R$ 2,82 milhões, queda de 9,4%. Os Básicos perderam R$ 409 mil e as outras seis categorias ganharam pouco.',
-    ferramentas: 'Power Query, SQL, Excel, Power BI', estado: 'andamento',
+    ferramentas: 'Power Query, SQL, Excel, Power BI', estado: 'pronto',
     links: { 'Ver análise completa': 'caso.html', 'Repositório': 'https://github.com/VitorArgolo-BI/casa-cerrado-vendas', 'Painel': '' } },
   { titulo: 'Turnover e absenteísmo', setor: 'Recursos humanos', empresa: 'Meia Ponte Serviços Terceirizados',
     marca: 'imagens/marcas/2-meia-ponte.svg', cores: { escura: '#3b1538', principal: '#7b3a78', fundo: '#f3eff4', filete: '#e2553d' },
