@@ -1,4 +1,4 @@
-/* palco: topo e abertura. noite: rodapé e blocos de código. Outras paletas em teste: ramos paleta-azul e paleta-verde. */
+/* palco: topo e abertura. noite: rodapé e blocos de código. */
 :root{color-scheme:light;--fundo:#fff;--cartao:#fff;--titulo:#0a2a20;--selo:#d9f1e6;--degrade:#ebf6f0;--noite:#0a2a20;--claro:#5fd0a0;--no-claro:#0a2a20;--palco:#0a2a20;--brilho:#14503c;--sobre:#f4f8f5;--apoio:#bfd3c9;--menta:#a5dfc6;--tom-claro:#5fd0a02e;--tom-escuro:#020c088c;--tom-foco:#1d7f58;--sombra:#0006;--tinta:#17302a;--cinza:#50665d;--linha:#dde8e2;--folha:#f4f8f5;--barra:#bcd1c7;--sinal:#17794f}
 :root[data-tema=escuro]{color-scheme:dark;--fundo:#06140f;--cartao:#0f2a21;--titulo:#d8f3e7;--selo:#1a4c39;--degrade:#123629;--noite:#0a2219;--palco:#0a2219;--brilho:#124332;--tinta:#e6f1ec;--cinza:#a3bab0;--linha:#1e4335;--folha:#091c15;--barra:#3b6353;--sinal:#5fd0a0}
 *{box-sizing:border-box;min-width:0}
